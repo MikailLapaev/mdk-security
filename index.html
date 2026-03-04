@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Форма с градиентом</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="scripts/mask.js"></script>
+    <script src="scripts/mask-phone.js"></script>
+    <script src="scripts/main.js" defer></script>
+
+    <style>
+      /* Сброс базовых стилей */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* Градиентный фон для всей страницы */
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+      }
+
+      /* Контейнер формы */
+      .form-wrapper {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 500px;
+      }
+
+      .form-title {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      /* Стили для группы полей */
+      .form-group {
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 5px;
+        color: #666;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* Стили инпутов и текстовых полей */
+      .form-control {
+        width: 100%;
+        padding: 10px 0;
+        font-size: 16px;
+        color: #333;
+        border: none;
+        border-bottom: 2px solid #ddd; /* Только нижняя граница */
+        background: transparent;
+        transition: all 0.3s ease;
+        outline: none;
+        border-radius: 0; /* Убираем скругления по умолчанию */
+      }
+
+      /* Эффект при наведении и фокусе */
+      .form-control:focus {
+        border-bottom-color: #764ba2; /* Цвет активной линии */
+      }
+
+      /* Placeholder стили */
+      .form-control::placeholder {
+        color: #aaa;
+        opacity: 1;
+      }
+
+      /* Стили для textarea */
+      textarea.form-control {
+        resize: vertical; /* Разрешить растягивать только по вертикали */
+        min-height: 60px;
+      }
+
+      /* Кнопка */
+      .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+      }
+
+      .btn-submit:active {
+        transform: translateY(0);
+      }
+
+      /* Адаптив для мобильных */
+      @media (max-width: 480px) {
+        .form-wrapper {
+          padding: 25px;
+        }
+      }
+
+       .form-control {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 16px;
+            color: #333;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            background: transparent;
+            transition: all 0.3s ease;
+            outline: none;
+            border-radius: 0;
+        }
+
+        /* Стили для валидного состояния (зеленая линия) */
+        .form-control.valid {
+            border-bottom-color: #2ecc71;
+        }
+
+        /* Стили для ошибочного состояния (красная линия) */
+        .form-control.error {
+            border-bottom-color: #e74c3c;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        /* --- Стили для сообщений об ошибках --- */
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none; /* Скрыто по умолчанию */
+        }
+
+        .error-message.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+    </style>
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <h2 class="form-title">Свяжитесь с нами</h2>
+
+      <form id="contactForm" novalidate>
+        <!-- Имя -->
+        <div class="form-group">
+          <label for="name" class="form-label">Имя</label>
+          <input
+            type="text"
+            id="name"
+            class="form-control"
+            placeholder="Введите ваше имя"
+            required
+            minlength="2"
+          />
+          <span class="error-message" id="nameError">Имя должно содержать минимум два символа</span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="example@mail.ru"
+            required
+          />
+          <span class="error-message" id="emailError">Введите корректный Email</span>
+        </div>
+
+        <!-- Телефон -->
+        <div class="form-group">
+          <label for="phone" class="form-label">Номер телефона</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="form-control"
+            placeholder="+7 (999) 000-00-00"
+          />
+          <span class="error-message" id="phoneError">Введите номер телефона (мин 10 символов)</span>
+        </div>
+
+        <!-- Комментарий -->
+        <div class="form-group">
+          <label for="comment" class="form-label">Комментарий</label>
+          <textarea
+            id="comment"
+            class="form-control"
+            rows="3"
+            placeholder="Текст вашего сообщения"
+          ></textarea>
+          <span class="error-message" id="commentError">Комментарий слишком короткий (мин. 5 символов)</span>
+        </div>
+
+        <!-- Доп. пожелания -->
+        <div class="form-group">
+          <label for="wishes" class="form-label"
+            >Дополнительные пожелания</label
+          >
+          <textarea
+            id="wishes"
+            class="form-control"
+            rows="2"
+            placeholder="Любые детали..."
+          ></textarea>
+        </div>
+
+        <!-- Кнопка -->
+        <button type="submit" class="btn-submit">Отправить заявку</button>
+      </form>
+    </div>
+  </body>
+</html>
